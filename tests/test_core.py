@@ -113,6 +113,8 @@ class TestFirmwareSystem:
             ("vector_data_east_v2.uf2", "data_east"),
             ("vector-data-east.uf2", "data_east"),
             ("Vector_Classics_V1.uf2", "classic"),
+            ("vector_Whitestar_V1.uf2", "whitestar"),
+            ("Vector_White_Star_v2.uf2", "whitestar"),
             ("vector_system_11_and_9_v4.uf2", "sys11"),
             ("something_else.uf2", DEFAULT_SYSTEM),
             ("", DEFAULT_SYSTEM),
@@ -133,6 +135,7 @@ class TestFindSystemImages:
         "/app/uf2/Vector_DataEast_v1.uf2",
         "/app/uf2/vector_system_11_and_9_v4.uf2",
         "/app/uf2/Vector_Classics_V1.uf2",
+        "/app/uf2/vector_Whitestar_V1.uf2",
     ]
 
     def test_sys11_has_an_image_per_board(self):
@@ -144,12 +147,13 @@ class TestFindSystemImages:
         assert find_system_images("wpc", self.BUNDLED) == {"rp2350": "/app/uf2/Vector_WPC_v5.uf2"}
         assert find_system_images("data_east", self.BUNDLED) == {"rp2350": "/app/uf2/Vector_DataEast_v1.uf2"}
         assert find_system_images("classic", self.BUNDLED) == {"rp2350": "/app/uf2/Vector_Classics_V1.uf2"}
+        assert find_system_images("whitestar", self.BUNDLED) == {"rp2350": "/app/uf2/vector_Whitestar_V1.uf2"}
 
     def test_em_shares_wpc_os(self):
         assert find_system_images("em", self.BUNDLED) == {"rp2350": "/app/uf2/Vector_WPC_v5.uf2"}
 
     def test_unreleased_system(self):
-        assert find_system_images("whitestar", self.BUNDLED) == {}
+        assert find_system_images("whitestar", self.BUNDLED[:-1]) == {}
 
     def test_unknown_system(self):
         assert find_system_images("not_a_system", self.BUNDLED) == {}

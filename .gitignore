@@ -5,3 +5,4 @@ build/**
 dist/**
 **/*.pyc
 extracted_software_files/**
+.vscode/

@@ -357,10 +357,13 @@ _FIRMWARE_SYSTEM_KEYWORDS = [
     ("data_east", "data_east"),
     ("data-east", "data_east"),
     ("classic", "classic"),
+    ("whitestar", "whitestar"),
+    ("white_star", "whitestar"),
+    ("white-star", "whitestar"),
     # System 9 / 11 ("Vector_system_11_and_9_v4.uf2") is the default below.
     # NOTE: only keywords for bundled, unambiguous firmware are listed here.
     # Avoid loose tokens like "em" -- it is a substring of "system" and would
-    # mis-match the sys11 image. Add em/whitestar with a safe keyword
+    # mis-match the sys11 image. Add em with a safe keyword
     # (e.g. "_em") when their firmware images are actually bundled.
 ]
 
@@ -408,7 +411,7 @@ def firmware_system(firmware_path):
 # OS, and the Pico 2 W System 9 / 11 board runs the Data East OS (with the
 # normal System 11 software) -- so this maps (system, processor) to the OS it
 # boots, matched by keyword in the UF2 filename. A system with no matching
-# bundled UF2 is treated as "not available yet" (e.g. WhiteStar).
+# bundled UF2 is treated as "not available yet" (shown as "coming soon").
 SYSTEM_FIRMWARE_KEYWORDS = {
     "sys11": {
         "rp2040": "system",  # vector_system_11_and_9_v4.uf2 (original Pico W board)
@@ -418,10 +421,11 @@ SYSTEM_FIRMWARE_KEYWORDS = {
     "em": {"rp2350": "wpc"},  # EM uses the WPC OS
     "data_east": {"rp2350": "dataeast"},  # Vector_DataEast_v1.uf2
     "classic": {"rp2350": "classic"},  # Vector_Classics_V1.uf2
+    "whitestar": {"rp2350": "whitestar"},  # vector_Whitestar_V1.uf2
 }
 
 # Order the game series are offered in the selection menu.
-SERIES_MENU_ORDER = ["sys11", "wpc", "em", "data_east", "classic"]
+SERIES_MENU_ORDER = ["sys11", "wpc", "em", "data_east", "whitestar", "classic"]
 
 # Human-friendly board names per processor.
 PROCESSOR_LABEL = {
